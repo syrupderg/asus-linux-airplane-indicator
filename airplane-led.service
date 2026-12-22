@@ -1,0 +1,26 @@
+[Unit]
+Description=ASUS airplane-mode light control
+Wants=modprobe@i2c_dev.service
+After=modprobe@i2c_dev.service
+StartLimitIntervalSec=10min
+StartLimitBurst=5
+
+[Service]
+EnvironmentFile=-/etc/airplane-led.conf
+ExecStart=/usr/bin/python3 -I /usr/local/lib/airplane-led/airplane-led.py
+Restart=on-failure
+RestartSec=5
+# 2 = bad setting; retrying would not help
+RestartPreventExitStatus=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_BLUETOOTH
+DevicePolicy=closed
+DeviceAllow=char-i2c rw
+DeviceAllow=/dev/rfkill r
+DeviceAllow=char-input r
+
+[Install]
+WantedBy=multi-user.target
