@@ -1,0 +1,5 @@
+#!/bin/sh
+# 0 = untested laptop, 2 = bad setting: restarting would not help
+case "$1" in
+0|2) sv down "$PWD" ;;
+esac

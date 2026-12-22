@@ -2,12 +2,12 @@
 Description=ASUS airplane-mode light control
 Wants=modprobe@i2c_dev.service
 After=modprobe@i2c_dev.service
-StartLimitIntervalSec=10min
-StartLimitBurst=5
+# Manual restarts count too, so leave room for trying out settings.
+StartLimitIntervalSec=1min
+StartLimitBurst=10
 
 [Service]
-EnvironmentFile=-/etc/airplane-led.conf
-ExecStart=/usr/bin/python3 -I /usr/local/lib/airplane-led/airplane-led.py
+ExecStart=@BINDIR@/airplane-led
 Restart=on-failure
 RestartSec=5
 # 2 = bad setting; retrying would not help

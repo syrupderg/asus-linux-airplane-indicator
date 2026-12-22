@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+description="ASUS airplane-mode light control"
+command="@BINDIR@/airplane-led"
+command_background=true
+pidfile="/run/airplane-led.pid"
+output_log="/var/log/airplane-led.log"
+error_log="/var/log/airplane-led.log"
+
+depend() {
+	need localmount
+	after modules
+}
