@@ -40,7 +40,7 @@ device, and needs debugfs, which kernel lockdown (often used with Secure Boot) b
 
 ## Install
 
-On Arch Linux, install `asus-airplane-led` from the AUR, then run:
+On Arch Linux, install `asus-linux-airplane-indicator` from the AUR, then run:
 
 ```bash
 sudo systemctl enable --now airplane-led.service
